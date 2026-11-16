@@ -1,6 +1,8 @@
 1.14.3 - Unreleased
 -------------------
 
+- feat: Add :class:`.TwoSourceAnalysis` for two-source experiment analysis. A unit's group is taken from its first exposure (ordered by actual moment, then exposure id), a conversion counts only if it succeeds in the left-closed, right-open window starting at that exposure, and only units whose whole window ended by the cutoff are compared. Each unit contributes one sample and at most one conversion; censored units are excluded, not counted as non-conversions. Records are keyed by ``record_id`` and support atomic backfill, correction and deletion, and corrections only recompute the units they touch. The output includes a native per-unit :class:`.Table`, the two sample sizes, conversion rates, the rate difference and a two-sided pooled-proportion z-test. Rates are rounded with round-half-to-even only on output, and ``empty_group`` and ``zero_variance`` are reported as explicit statuses.
+
 - feat: :class:`.Median`, :class:`.Percentiles`, :class:`.Quartiles`, :class:`.Quintiles`, :class:`.Deciles` and :class:`.IQR` can be applied to :class:`.TimeDelta` columns, like :class:`.Sum` and :class:`.Mean`.
 - fix: :meth:`.Table.distinct` now deduplicates rows when ``key`` is a sequence of column names.
 - fix: :class:`.Rank` ranks null values last when ``reverse=True``.

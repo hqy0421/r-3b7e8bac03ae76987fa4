@@ -12,6 +12,7 @@ agate |release|
     install
     tutorial
     cookbook
+    experiment
     extensions
     api
     contributing

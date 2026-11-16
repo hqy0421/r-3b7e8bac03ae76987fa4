@@ -5,6 +5,9 @@ from agate.computations import *
 from agate.config import get_option, set_option, set_options
 from agate.data_types import *
 from agate.exceptions import *
+from agate.experiment import (STATUS_EMPTY_GROUP, STATUS_OK, STATUS_ZERO_VARIANCE, TEST_NAME, Conversion, Exposure,
+                              GroupStatistics, Native, TwoSourceAnalysis, TwoSourceAnalysisResult, TwoSourceSnapshot,
+                              TwoSourceSummary, UnitObservation)
 # import agate.fixed as fixed
 from agate.mapped_sequence import MappedSequence
 from agate.rows import Row

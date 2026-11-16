@@ -37,3 +37,43 @@ class FieldSizeLimitError(Exception):  # pragma: no cover
             'CSV contains a field longer than the maximum length of %i characters on line %i. Try raising the maximum '
             'with the field_size_limit parameter, or try setting quoting=csv.QUOTE_NONE.' % (limit, line_number)
         )
+
+
+class ExperimentError(ValueError):
+    """
+    Base class for errors raised during a two-source experiment analysis.
+
+    Inherits from :class:`ValueError` so that callers can catch either this
+    class or the usual builtin.
+    """
+    pass
+
+
+class RecordValidationError(ExperimentError):
+    """
+    An exposure or conversion record is malformed or inconsistent with the
+    records already loaded.
+    """
+    pass
+
+
+class DuplicateRecordError(ExperimentError):
+    """
+    A record id was supplied more than once, either within a batch or in
+    addition to a record that is already loaded.
+    """
+    pass
+
+
+class MissingRecordError(ExperimentError):
+    """
+    A record id was referenced by a correction or deletion, but is not loaded.
+    """
+    pass
+
+
+class GroupConfigurationError(ExperimentError):
+    """
+    The experiment's group labels can not be used for a two-group comparison.
+    """
+    pass
